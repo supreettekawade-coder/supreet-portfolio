@@ -1,0 +1,645 @@
+
+/* =========================================
+   1. DESIGN VARIABLES
+========================================= */
+
+:root {
+    --bg-color: #090D16;
+    --card-color: #111827;
+    --accent-color: #38BDF8;
+    --text-color: #E5E7EB;
+    --secondary-text: #94A3B8;
+}
+
+
+/* =========================================
+   2. REMOVE DEFAULT BROWSER SPACING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   3. BASIC WEBSITE STYLING
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   4. SKIP NAVIGATION ACCESSIBILITY
+========================================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: var(--accent-color);
+    color: #090D16;
+    padding: 10px 15px;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    border-bottom: 1px solid #1E293B;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: var(--bg-color);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--accent-color);
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: var(--secondary-text);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* Active Navigation Link */
+
+nav ul a.active {
+    color: var(--accent-color);
+}
+
+
+/* =========================================
+   6. MAIN SECTIONS
+========================================= */
+
+section {
+    scroll-margin-top: 90px;
+    padding: 80px 8%;
+}
+
+
+/* =========================================
+   7. HEADINGS
+========================================= */
+
+h1,
+h2 {
+    color: var(--text-color);
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+
+/* =========================================
+   8. PARAGRAPHS
+========================================= */
+
+p {
+    color: var(--secondary-text);
+}
+
+
+/* =========================================
+   9. HERO SECTION
+========================================= */
+
+#home {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* Intro text */
+
+#home > p:first-child {
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+/* Main heading */
+
+#home h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    letter-spacing: -2px;
+}
+
+/* Subheading */
+
+#home h2 {
+    font-size: 22px;
+    color: var(--secondary-text);
+}
+
+/* Description */
+
+#home p {
+    max-width: 600px;
+}
+
+/* Explore button */
+
+#home a {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #090D16;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#home a:hover {
+    background-color: #0EA5E9;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   10. ABOUT SECTION
+========================================= */
+
+#about {
+    background-color: #0D1422;
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.section-tag {
+    color: var(--accent-color);
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.about-content h2 {
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    margin-bottom: 15px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   11. SKILLS SECTION
+========================================= */
+
+#skills {
+    text-align: center;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    background-color: var(--card-color);
+    padding: 30px;
+    border: 1px solid #1E293B;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    animation: fadeUp 0.7s ease backwards;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.skill-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    margin-bottom: 8px;
+}
+
+.skill-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.skill-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.skill-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+
+/* =========================================
+   12. PROJECTS SECTION
+========================================= */
+
+#projects {
+    background-color: #0D1422;
+    text-align: center;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background-color: var(--card-color);
+    padding: 30px;
+    border: 1px solid #1E293B;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    animation: fadeUp 0.7s ease backwards;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.project-card h3 {
+    color: var(--accent-color);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    margin-bottom: 20px;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.project-tech span {
+    background-color: #1E293B;
+    color: var(--accent-color);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.project-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.project-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+
+/* =========================================
+   13. CONTACT SECTION
+========================================= */
+
+#contact {
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 30px auto 0;
+}
+
+.contact-content p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.contact-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #090D16;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+    background-color: #0EA5E9;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet and mobile screens */
+
+@media (max-width: 768px) {
+
+    /* Navigation */
+
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 15px;
+        padding-top: 15px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    /* General sections */
+
+    section {
+        padding: 60px 5%;
+    }
+
+    /* Hero section */
+
+    #home {
+        min-height: 70vh;
+    }
+
+    #home h1 {
+        font-size: 40px;
+    }
+
+    #home h2 {
+        font-size: 18px;
+    }
+
+    /* Skills cards */
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Project cards */
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Smaller mobile screens */
+
+@media (max-width: 480px) {
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    #home h1 {
+        font-size: 34px;
+    }
+
+    #home h2 {
+        font-size: 16px;
+    }
+
+    .skill-card,
+    .project-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   15. CSS ANIMATIONS
+========================================= */
+
+/* Animation definition */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Hero section animation */
+
+#home > * {
+    animation: fadeUp 0.8s ease backwards;
+}
+
+#home > *:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+#home > *:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+#home > *:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#home > *:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+#home > *:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+
+/* Blinking typing cursor */
+
+#typingText::after {
+    content: "|";
+    color: var(--accent-color);
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #home > *,
+    .skill-card,
+    .project-card {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   16. FOOTER SECTION
+========================================= */
+
+footer {
+    background-color: #070B13;
+    border-top: 1px solid #1E293B;
+    padding: 40px 8%;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-logo {
+    display: inline-block;
+    color: var(--accent-color);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.footer-content > p {
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    color: var(--secondary-text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.copyright {
+    font-size: 13px;
+    border-top: 1px solid #1E293B;
+    padding-top: 20px;
+}
